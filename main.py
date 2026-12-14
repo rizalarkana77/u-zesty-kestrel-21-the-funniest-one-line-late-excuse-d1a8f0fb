@@ -11,9 +11,16 @@ ENTRY = (
 )
 
 
+def validate(entry: str) -> str:
+    """Gate: one sentence, 1-160 UTF-8 characters, not only whitespace."""
+    assert 1 <= len(entry) <= 160, len(entry)
+    assert entry.strip()
+    assert entry.count(".") == 1 and entry.endswith(".")
+    return entry
+
+
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 160, len(ENTRY)
-    assert ENTRY.strip()
+    validate(ENTRY)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
